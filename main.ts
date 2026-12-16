@@ -40,9 +40,9 @@ const CFG = {
   stopFraction: 0.27,
   trailGiveback: 0.45,
   trailArmGain: 0.1,
-  maxHoldSlots: 1600,
-  reentryCooldownSlots: 500,
-  attemptsPerCoin: 2,
+  maxHoldSlots: 800,
+  reentryCooldownSlots: 0,
+  attemptsPerCoin: 3,
   grossEquityMultiple: 1.2,
   minimumBuySol: 0.02,
   probeSol: 0.015,
@@ -56,7 +56,7 @@ const CFG = {
   minimumBuyPrints: 8,
   minimumNetInflowSol: 1,
   sellShareLimit: 0.45,
-  minimumRise: 0.3,
+  minimumRise: 0.27,
   maximumRise: 5,
   peakProximity: 0.92,
   whaleShareLimit: 0.65,
@@ -191,6 +191,7 @@ function crowdScore(tape: CoinTape, currentSlot: number, reserveSol: number): nu
     if (walletTotal > largestWalletBuy) largestWalletBuy = walletTotal;
   }
   if (largestWalletBuy > CFG.whaleShareLimit * totalBought) return -1;
+  if (totalSold < 0.1 * totalBought) return -1;
   return netInflow * Math.sqrt(boughtByWallet.size) * (1 + Math.min(windowRise, 2));
 }
 
