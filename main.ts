@@ -62,10 +62,7 @@ const CFG = {
   whaleShareLimit: 0.65,
 } as const;
 
-const PROFIT_RUNGS: ReadonlyArray<{ gain: number; fraction: number }> = [
-  { gain: 0.8, fraction: 0.5 },
-  { gain: 2.0, fraction: 0.5 },
-];
+const PROFIT_RUNGS: ReadonlyArray<{ gain: number; fraction: number }> = [{ gain: 0.3, fraction: 0.25 }, { gain: 0.6, fraction: 0.25 }, { gain: 1.0, fraction: 0.25 }, { gain: 1.8, fraction: 0.25 }, { gain: 3.0, fraction: 0.5 }];
 
 interface Tick {
   atSlot: number;
@@ -309,7 +306,7 @@ await runBot({
           side: 'sell',
           mint,
           token_amount: holding.token_amount,
-          max_slippage_bps: 10_000,
+          max_slippage_bps: 500,
         });
         mintsWithPendingOrders.add(mint);
         continue;
